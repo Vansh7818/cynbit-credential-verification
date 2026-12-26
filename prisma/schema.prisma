@@ -1,0 +1,91 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider  = "postgresql"
+  url       = env("DATABASE_URL")
+  directUrl = env("DIRECT_URL")
+}
+
+enum Role {
+  ADMIN
+  ISSUER
+}
+
+enum CertificateStatus {
+  VALID
+  REVOKED
+}
+
+model User {
+  id           String        @id @default(cuid())
+  name         String
+  email        String        @unique
+  passwordHash String
+  role         Role          @default(ISSUER)
+  createdAt    DateTime      @default(now())
+  updatedAt    DateTime      @updatedAt
+  certificates Certificate[] @relation("IssuedBy")
+  auditLogs    AuditLog[]
+}
+
+model Certificate {
+  id               String            @id @default(cuid())
+  certificateId    String            @unique
+  holderName       String
+  programTitle     String
+  issuerName       String            @default("BitElevate (Demo Prototype)")
+  credentialType   String            @default("Internship Completion")
+  description      String?
+  issueDate        DateTime
+  completionDate   DateTime?
+  expiresAt        DateTime?
+  status           CertificateStatus @default(VALID)
+  revokedAt        DateTime?
+  revocationReason String?
+  internalNotes    String?
+  integrityHash    String
+  issuedById       String
+  issuedBy         User              @relation("IssuedBy", fields: [issuedById], references: [id])
+  verifications    VerificationLog[]
+  auditLogs        AuditLog[]
+  createdAt        DateTime          @default(now())
+  updatedAt        DateTime          @updatedAt
+
+  @@index([status, issueDate])
+  @@index([holderName])
+  @@index([programTitle])
+  @@index([expiresAt])
+}
+
+model VerificationLog {
+  id            String      @id @default(cuid())
+  certificateId String
+  certificate   Certificate @relation(fields: [certificateId], references: [id], onDelete: Cascade)
+  result        String
+  source        String      @default("web")
+  ipHash        String?
+  verifiedAt    DateTime    @default(now())
+
+  @@index([certificateId, verifiedAt])
+  @@index([verifiedAt])
+}
+
+model AuditLog {
+  id            String       @id @default(cuid())
+  action        String
+  entityType    String       @default("Certificate")
+  entityId      String
+  certificateId String?
+  certificate   Certificate? @relation(fields: [certificateId], references: [id], onDelete: SetNull)
+  actorId       String
+  actor         User         @relation(fields: [actorId], references: [id])
+  summary       String
+  metadata      Json?
+  createdAt     DateTime     @default(now())
+
+  @@index([createdAt])
+  @@index([actorId])
+  @@index([certificateId])
+}
