@@ -11,7 +11,7 @@
 | Production Build (`npm run build`) | Verifying | `prisma generate` passed (`v6.19.3`); `next build` compiled successfully in `26.1s` (final status recorded in `docs/TESTING_REPORT.md`). |
 | Neon PostgreSQL & Migrations | Blocked | No `.env` / `DATABASE_URL` / `DIRECT_URL` available; Docker daemon is not running; `neonctl` not installed. |
 | Live Browser & DB E2E Testing | Blocked | Requires connected Neon PostgreSQL database and live `.env`. |
-| GitHub Repository | Pending Push | Local Git repo initialized inside `bitelevate-verify/` (no `gh` CLI installed to create remote autonomously). |
+| GitHub Repository | Ready / Pushing | Public repo: `https://github.com/Vansh7818/cynbit-credential-verification` (`main` branch). |
 | Vercel Deployment | Blocked | Requires `vercel` CLI/auth + Neon PostgreSQL credentials. |
 
 ## Required External Actions to Finish Submission

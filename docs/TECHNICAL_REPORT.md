@@ -66,6 +66,6 @@ See [TESTING_REPORT.md](./TESTING_REPORT.md) for full details.
 
 ## J. Deployment
 
-- **GitHub Repository:** Pending external authentication / push (`cynbit-credential-verification`, public).
+- **GitHub Repository:** https://github.com/Vansh7818/cynbit-credential-verification (public, `main` branch).
 - **Live Vercel URL:** Pending Neon database setup and Vercel deployment.
 - **Guide:** See [DEPLOYMENT_GUIDE.md](./DEPLOYMENT_GUIDE.md).
