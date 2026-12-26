@@ -10,9 +10,20 @@
 | TypeScript Typecheck | `npm run typecheck` | **Passed** | `tsc --noEmit` exited `0` (`0` errors) |
 | Prisma Client Generation | `prisma generate` | **Passed** | Prisma Client `v6.19.3` generated (`272ms`) |
 | Production Build | `npm run build` | **Passed** | Compiled cleanly without `next/font/google` network dependency |
-| PostgreSQL Migrations & Seed | `npx prisma migrate dev --name init` | **Blocked** | No `.env` / Neon credentials; Docker daemon not running |
-| Live DB Integration Tests | N/A | **Blocked** | Requires live PostgreSQL database |
-| Live Browser Workflow QA | N/A | **Blocked** | Requires live PostgreSQL database and running server |
+| PostgreSQL Migrations & Seed | `npx prisma migrate dev --name init` + `npm run db:seed` | **Passed** | Applied `20261226141302_init` to Neon `neondb` via `DIRECT_URL`; seeded `users: 2`, `certs: 5`, `auditLogs: 6`. |
+| Live DB Verification | `verifyCertificateById` + `getDashboardStats` on Neon | **Passed** | All 5 demo IDs + `NOT_FOUND` matched expected states (see below). |
+| Live Browser Workflow QA | N/A | **Not Yet Run** | Run against deployed Vercel URL or local `npm run dev`. |
+
+## Live Neon PostgreSQL Verification Results
+
+- **Row counts:** `users: 2`, `certs: 5`, `auditLogs: 6`, `verifications: 0`
+- `BE-2026-A7K9M2P4` → `VALID` (`integrityValid: true`) — **PASS**
+- `BE-2026-C3N8Q5R1` → `VALID` (`integrityValid: true`) — **PASS**
+- `BE-2025-X9V4T6W2` → `EXPIRED` (`integrityValid: true`) — **PASS**
+- `BE-2026-R2D6F8H5` → `REVOKED` (`integrityValid: true`) — **PASS**
+- `BE-2026-Z5M1J7L3` → `INTEGRITY_ERROR` (`integrityValid: false`) — **PASS**
+- `BE-2026-NOTFOUND` → `NOT_FOUND` — **PASS**
+- `getDashboardStats()` → `{ total: 5, valid: 3, revoked: 1, expired: 1, verifications: 0 }` *(Note: `BE-2026-Z5M1J7L3` stores `status: VALID` in SQL with a tampered `integrityHash`, so SQL counts report `3` while verification-time SHA-256 recomputation flags it as `INTEGRITY_ERROR`.)*
 
 ## Unit Test Suite Breakdown (`19/19` Passed)
 

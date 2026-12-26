@@ -8,11 +8,11 @@
 | Security & Code Hardening | Completed | Production fail-fast for `SESSION_SECRET` & `IP_HASH_SALT`, seed password guard, CSP header, atomic revocation, Neon-safe CSV transaction timeout, QR rate limit, safe pagination, `INVALID_JSON` handling, `directUrl` in Prisma schema, `.gitignore` updated. |
 | Build-Time Font Independence | Completed | Removed `next/font/google` dependency; configured clean system sans/mono font stacks in `layout.tsx` and `tailwind.config.ts`. |
 | Unit Tests & Typecheck | Passed | `19/19` Vitest tests passed (5 files); `tsc --noEmit` passed (`0` errors). |
-| Production Build (`npm run build`) | Verifying | `prisma generate` passed (`v6.19.3`); `next build` compiled successfully in `26.1s` (final status recorded in `docs/TESTING_REPORT.md`). |
-| Neon PostgreSQL & Migrations | Blocked | No `.env` / `DATABASE_URL` / `DIRECT_URL` available; Docker daemon is not running; `neonctl` not installed. |
-| Live Browser & DB E2E Testing | Blocked | Requires connected Neon PostgreSQL database and live `.env`. |
-| GitHub Repository | Ready / Pushing | Public repo: `https://github.com/Vansh7818/cynbit-credential-verification` (`main` branch). |
-| Vercel Deployment | Blocked | Requires `vercel` CLI/auth + Neon PostgreSQL credentials. |
+| Production Build (`npm run build`) | Passed | `prisma generate` passed (`v6.19.3`); `next build` compiled cleanly (`15/15` static pages, no Google Fonts network dependency). |
+| Neon PostgreSQL & Migrations | Passed | Initial migration `20261226141302_init` created & applied to Neon `neondb` via `DIRECT_URL`; seeded `2` demo users, `5` demo certificates, `6` audit logs. |
+| Live DB Verification | Passed | Verified all 5 demo IDs (`VALID`, `VALID`, `EXPIRED`, `REVOKED`, `INTEGRITY_ERROR`), `NOT_FOUND`, and `getDashboardStats()` (`total: 5, valid: 3, revoked: 1, expired: 1`). |
+| GitHub Repository | Published | Public repo: `https://github.com/Vansh7818/cynbit-credential-verification` (`main` branch). |
+| Vercel Deployment | Pending | Ready to import from GitHub with Neon env vars from `docs/DEPLOYMENT_GUIDE.md`. |
 
 ## Required External Actions to Finish Submission
 1. Create a free **Neon** PostgreSQL project (`bitelevate-verification`) and configure `bitelevate-verify/.env` with `DATABASE_URL` (pooled) and `DIRECT_URL` (direct), plus strong `SESSION_SECRET`, `IP_HASH_SALT`, and `SEED_*` passwords.
